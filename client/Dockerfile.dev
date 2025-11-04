@@ -1,0 +1,18 @@
+# Dockerfile para desarrollo - React + Vite
+FROM node:22-alpine3.20
+
+RUN apk update && apk upgrade && \
+    apk add --no-cache git && \
+    npm install -g pnpm
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN pnpm install
+
+COPY . .
+
+EXPOSE 5173
+
+CMD ["./start-dev.sh"]

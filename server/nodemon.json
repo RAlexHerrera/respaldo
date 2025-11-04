@@ -1,0 +1,10 @@
+{
+  "watch": ["src", "configs", "middlewares", "helpers", "utils", "index.js"],
+  "ext": "js,json",
+  "ignore": ["node_modules", "logs"],
+  "legacyWatch": true,
+  "delay": 1000,
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

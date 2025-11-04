@@ -1,0 +1,32 @@
+LICENCIA PROPIETARIA - FUNDACIÓN KINAL
+
+Copyright (c) 2025 Fundación Kinal
+
+TÉRMINOS Y CONDICIONES:
+
+1. DERECHOS RESERVADOS
+   Este software y su código fuente son propiedad exclusiva de Fundación Kinal.
+
+2. USO AUTORIZADO
+   - Uso permitido únicamente para empleados y colaboradores autorizados de Fundación Kinal
+   - Uso limitado a proyectos internos y actividades educativas de la institución
+   - Prohibido el uso comercial fuera del ámbito de Fundación Kinal
+
+3. DISTRIBUCIÓN
+   - Prohibida la distribución pública del código fuente
+   - Prohibida la redistribución sin autorización explícita por escrito
+   - Los colaboradores autorizados pueden acceder al código para desarrollo interno
+
+4. MODIFICACIONES
+   - Las modificaciones están permitidas únicamente para el equipo de desarrollo autorizado
+   - Todas las modificaciones permanecen bajo esta licencia
+   - Se debe mantener este aviso de copyright en todas las copias
+
+5. LIMITACIÓN DE RESPONSABILIDAD
+   Este software se proporciona "tal como está", sin garantías de ningún tipo.
+   Fundación Kinal no será responsable por daños derivados del uso de este software.
+
+6. CONTACTO
+   Para consultas sobre licenciamiento: Fundación Kinal
+   
+Este proyecto es de uso interno de Fundación Kinal.

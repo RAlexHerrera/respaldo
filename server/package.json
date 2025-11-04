@@ -1,0 +1,60 @@
+{
+  "name": "preceptorias-server-api",
+  "version": "1.0.0",
+  "description": "Api rest para programa de receptorías",
+  "keywords": [
+    "Preceptorías",
+    "Kinal",
+    "Server",
+    "RestApi",
+    "Express",
+    "MongoDB",
+    "API"
+  ],
+  "license": "SEE LICENSE IN ../LICENSE.txt",
+  "private": true,
+  "author": "Fundación Kinal",
+  "engines": {
+    "node": ">=20.6.0",
+    "npm": ">=9.0.0"
+  },
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "argon2": "^0.43.1",
+    "axios": "^1.11.0",
+    "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.21",
+    "mongodb": "^6.18.0",
+    "mongoose": "^8.17.0",
+    "morgan": "^1.10.1",
+    "multer": "^2.0.2",
+    "pg": "^8.16.3",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "uuid": "^8.3.2",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.30.1",
+    "globals": "^16.3.0",
+    "nodemon": "^3.1.7",
+    "prettier": "^3.6.2"
+  }
+}

@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # Base de datos MongoDB
+  database-preceptorships-prod:
+    image: mongo:7.0
+    container_name: database-preceptorships-prod
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE}
+    volumes:
+      - mongodb_data_prod:/data/db
+      - ./database/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - preceptorships-network-prod
+    command: ["mongod", "--auth"]
+
+  # API Backend
+  api-preceptorships-prod:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.prod
+    container_name: api-preceptorships-prod
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: mongodb://${MONGODB_APP_USER}:${MONGODB_APP_PASSWORD}@database-preceptorships-prod:27017/${MONGO_INITDB_DATABASE}?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN}
+      API_PREFIX: /api
+      API_VERSION: v1
+    depends_on:
+      - database-preceptorships-prod
+    networks:
+      - preceptorships-network-prod
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend React
+  frontend-preceptorships-prod:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.prod
+    container_name: frontend-preceptorships-prod
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api-preceptorships-prod
+    networks:
+      - preceptorships-network-prod
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  preceptorships-network-prod:
+    driver: bridge
+
+volumes:
+  mongodb_data_prod:
+    driver: local

@@ -1,0 +1,29 @@
+# Docker Compose solo para el cliente (Frontend)
+services:
+  frontend-preceptorships:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: frontend-preceptorships-standalone
+    ports:
+      - '${CLIENT_PORT:-3000}:5173'
+    env_file:
+      - ../.env
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:5001}
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - preceptorias-network
+    labels:
+      - 'project=preceptorias'
+      - 'service=frontend'
+      - 'deployment=standalone'
+    restart: unless-stopped
+
+networks:
+  preceptorias-network:
+    external: true
+    name: preceptorias_preceptorias-network

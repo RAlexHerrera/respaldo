@@ -1,0 +1,108 @@
+services:
+  # Frontend React + Vite
+  preceptorias-client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.dev
+    container_name: frontend-preceptorships
+    ports:
+      - "3000:5173"
+    volumes:
+      - ./client:/app #./client/src:/app/src
+      - ./client/public:/app/public
+      - ./client/index.html:/app/index.html
+      - ./client/vite.config.js:/app/vite.config.js
+      - ./client/package.json:/app/package.json
+      # - ./client/package-lock.json:/app/package-lock.json
+      - /app/node_modules
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:5001
+    depends_on:
+      - preceptorias-server
+    networks:
+      - preceptorias-network
+    labels:
+      - "project=preceptorias"
+      - "service=frontend"
+      - "environment=development"
+    restart: unless-stopped
+
+  # Backend Express + Node.js
+  preceptorias-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.dev
+    container_name: api-preceptorships
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./server/src:/app/src
+      - ./server/configs:/app/configs
+      - ./server/middlewares:/app/middlewares
+      - ./server/helpers:/app/helpers
+      - ./server/utils:/app/utils
+      - ./server/index.js:/app/index.js
+      - ./server/package.json:/app/package.json
+      # - ./server/package-lock.json:/app/package-lock.json
+      - ./.env:/app/.env
+      - /app/node_modules
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=development
+      - PORT=5001
+      - EXTERNAL_PORT=5001
+      - API_PREFIX=/api
+      - API_VERSION=v1
+      - MONGODB_URI=${MONGODB_URI}
+      - JWT_SECRET=${JWT_SECRET}
+      - CORS_ORIGIN=http://localhost:3000
+    depends_on:
+      - preceptorias-db
+    networks:
+      - preceptorias-network
+    labels:
+      - "project=preceptorias"
+      - "service=backend"
+      - "environment=development"
+    restart: unless-stopped
+
+  # Base de datos MongoDB
+  preceptorias-db:
+    image: mongo:7.0
+    container_name: mongodb-preceptorships
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    env_file:
+      - .env
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+      - MONGO_INITDB_DATABASE=${MONGO_INITDB_DATABASE}
+    networks:
+      - preceptorias-network
+    labels:
+      - "project=preceptorias"
+      - "service=database"
+      - "environment=development"
+    restart: unless-stopped
+
+# Volúmenes persistentes
+volumes:
+  mongodb_data:
+    driver: local
+    labels:
+      - "project=preceptorias"
+
+# Red interna
+networks:
+  preceptorias-network:
+    driver: bridge
+    labels:
+      - "project=preceptorias"

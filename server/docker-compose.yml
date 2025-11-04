@@ -1,0 +1,61 @@
+# Docker Compose solo para el servidor (Backend)
+services:
+  api-preceptorships:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: api-preceptorships-standalone
+    ports:
+      - '${SERVER_PORT:-5000}:5000'
+    env_file:
+      - ../.env
+    environment:
+      - NODE_ENV=development
+      - PORT=5000
+      - EXTERNAL_PORT=${SERVER_PORT:-5000}
+      - API_PREFIX=/api
+      - API_VERSION=v1
+      - MONGODB_URI=${MONGODB_URI:-mongodb://mongodb-preceptorships:27017/preceptorships}
+      - JWT_SECRET=${JWT_SECRET}
+      - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:3000}
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ../.env:/app/.env
+    depends_on:
+      - mongodb-preceptorships
+    networks:
+      - preceptorias-network
+    labels:
+      - 'project=preceptorias'
+      - 'service=backend'
+      - 'deployment=standalone'
+    restart: unless-stopped
+
+  mongodb-preceptorships:
+    image: mongo:7.0
+    container_name: mongodb-preceptorships-standalone
+    ports:
+      - '${MONGODB_PORT:-27017}:27017'
+    volumes:
+      - mongodb_data:/data/db
+      - ../scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+      - MONGO_INITDB_DATABASE=${MONGO_INITDB_DATABASE}
+    networks:
+      - preceptorias-network
+    labels:
+      - 'project=preceptorias'
+      - 'service=database'
+      - 'deployment=standalone'
+    restart: unless-stopped
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  preceptorias-network:
+    driver: bridge
